@@ -1,0 +1,137 @@
+[gd_scene format=3 uid="uid://df325vmb6ythl"]
+
+[ext_resource type="Script" uid="uid://1opa0uylwcts" path="res://assets/scripts/UI/hud.gd" id="1_c4vmg"]
+[ext_resource type="FontFile" uid="uid://d2xpsdh6bvpji" path="res://assets/fonts/Pixel Georgia Bold.ttf" id="2_rd3kb"]
+[ext_resource type="FontFile" uid="uid://5ouh252mwmi0" path="res://assets/fonts/Adventurer.ttf" id="3_y5tme"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fqnbo"]
+bg_color = Color(0.30153242, 0.07016479, 0.28918967, 0.70000005)
+border_width_left = 7
+border_width_top = 7
+border_width_right = 7
+border_width_bottom = 7
+border_color = Color(0.43529412, 0.09411765, 0.41568628, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 1
+
+[sub_resource type="LabelSettings" id="LabelSettings_hjv3p"]
+font = ExtResource("2_rd3kb")
+font_size = 30
+font_color = Color(0.84313726, 0.8509804, 0.84313726, 1)
+shadow_color = Color(0.65882355, 0.65882355, 0.65882355, 1)
+shadow_offset = Vector2(0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_dgty8"]
+font = ExtResource("3_y5tme")
+font_size = 48
+font_color = Color(0.84313726, 0.8509804, 0.84313726, 1)
+shadow_color = Color(0.65882355, 0.65882355, 0.65882355, 1)
+shadow_offset = Vector2(0, 1)
+
+[node name="HUD" type="Control" unique_id=1945215661]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_c4vmg")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1145820550]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1972369418]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -125.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1078431791]
+layout_mode = 2
+
+[node name="HealthBox" type="Panel" parent="MarginContainer/HBoxContainer" unique_id=318226913]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_fqnbo")
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/HealthBox" unique_id=1955742035]
+layout_mode = 0
+offset_top = 10.0
+offset_right = 200.0
+offset_bottom = 41.0
+text = "HEALTH"
+label_settings = SubResource("LabelSettings_hjv3p")
+horizontal_alignment = 1
+
+[node name="HealthLabel" type="Label" parent="MarginContainer/HBoxContainer/HealthBox" unique_id=148729951]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 40.0
+offset_right = 200.0
+offset_bottom = 89.0
+text = "100"
+label_settings = SubResource("LabelSettings_dgty8")
+horizontal_alignment = 1
+
+[node name="Control" type="Control" parent="MarginContainer/HBoxContainer" unique_id=107584920]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="AmmoBox" type="Panel" parent="MarginContainer/HBoxContainer" unique_id=1919930880]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_fqnbo")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/AmmoBox" unique_id=1937851053]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -17.0
+offset_bottom = 17.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/AmmoBox" unique_id=323321329]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 10.0
+offset_right = 193.0
+offset_bottom = 41.0
+text = "AMMO"
+label_settings = SubResource("LabelSettings_hjv3p")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AmmoLabel" type="Label" parent="MarginContainer/HBoxContainer/AmmoBox" unique_id=587073020]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_top = 40.0
+offset_right = 194.0
+offset_bottom = 88.0
+text = "100/100"
+label_settings = SubResource("LabelSettings_dgty8")
+horizontal_alignment = 1
+vertical_alignment = 1

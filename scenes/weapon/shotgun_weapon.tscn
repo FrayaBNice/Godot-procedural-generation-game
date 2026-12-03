@@ -1,11 +1,8 @@
 [gd_scene format=3 uid="uid://cr1pardhdemlf"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ptabi"]
-albedo_color = Color(0.735357, 0.5370987, 0.5370987, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_hjv3p"]
-material = SubResource("StandardMaterial3D_ptabi")
-size = Vector3(0.1, 0.1, 1)
+[ext_resource type="PackedScene" uid="uid://b1fcuy0o6a2qd" path="res://assets/weapons/models/Shotgun.blend" id="1_xmegt"]
 
 [node name="MeshInstance3D" type="MeshInstance3D" unique_id=852109313]
-mesh = SubResource("BoxMesh_hjv3p")
+
+[node name="Shotgun" parent="." unique_id=36458435 instance=ExtResource("1_xmegt")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)

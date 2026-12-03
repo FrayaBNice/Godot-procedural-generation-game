@@ -5,7 +5,6 @@
 [ext_resource type="Script" uid="uid://umtyittaxbag" path="res://assets/weapons/scripts/weapon_data.gd" id="2_85g3d"]
 [ext_resource type="PackedScene" uid="uid://dh8v00nh02l1" path="res://scenes/player/player_controller.tscn" id="2_jyhfs"]
 [ext_resource type="Resource" uid="uid://lbjjjhuvqolg" path="res://assets/weapons/resources/pistol_data.tres" id="3_choun"]
-[ext_resource type="PackedScene" uid="uid://gt6xvoj2mc23" path="res://scenes/UI/user_interface.tscn" id="3_sugp2"]
 [ext_resource type="Resource" uid="uid://dj6txee8y8mvu" path="res://assets/weapons/resources/shotgun_data.tres" id="4_ya4ey"]
 [ext_resource type="Resource" uid="uid://cpwtcinssi2w5" path="res://assets/weapons/resources/machine_gun_data.tres" id="5_eb6dy"]
 [ext_resource type="PackedScene" uid="uid://c0dv1wuldqqwv" path="res://scenes/dungeon/dungeon_generation.tscn" id="8_jbj1t"]
@@ -172,7 +171,5 @@ metadata/_custom_type_script = "uid://d35sloqu60cv6"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CurrentLevel/TriggerVolume" unique_id=238124959]
 shape = SubResource("BoxShape3D_dp3eg")
-
-[node name="UserInterface" parent="." unique_id=1467162206 instance=ExtResource("3_sugp2")]
 
 [node name="WorldEnvironment" parent="." unique_id=1850532947 instance=ExtResource("10_ya4ey")]
