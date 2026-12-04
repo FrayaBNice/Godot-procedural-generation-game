@@ -26,6 +26,7 @@
 [ext_resource type="Script" uid="uid://6i8bh8ih1g1c" path="res://assets/weapons/scripts/states/weapon_firing_state.gd" id="23_aoka8"]
 [ext_resource type="Script" uid="uid://bf5mplccn0nj4" path="res://assets/weapons/scripts/states/weapon_empty_state.gd" id="24_2xfig"]
 [ext_resource type="Script" uid="uid://q6taxeoleoa7" path="res://assets/scripts/components/health_component.gd" id="26_ii78e"]
+[ext_resource type="PackedScene" uid="uid://df325vmb6ythl" path="res://scenes/UI/hud.tscn" id="27_rue81"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_ev2gv"]
 
@@ -68,6 +69,7 @@ component_mouse_capture = NodePath("../Components/MouseCapture")
 [node name="Camera3D" type="Camera3D" parent="CameraController" unique_id=2138761621 node_paths=PackedStringArray("player")]
 script = ExtResource("4_kqh78")
 player = NodePath("../..")
+recoil_cam_damping = 15.0
 
 [node name="InteractionRaycast" type="RayCast3D" parent="CameraController/Camera3D" unique_id=1679311040]
 target_position = Vector3(0, 0, -3)
@@ -89,6 +91,20 @@ player = NodePath("../..")
 camera = NodePath("../../CameraController/Camera3D")
 weapon_model_parent = NodePath("../../CameraController/Camera3D")
 weapon_state_chart = NodePath("../../WeaponStateChart")
+strafe_tilt_scale = null
+strafe_tilt_max = null
+strafe_tilt_stiffness = null
+strafe_tilt_damping = null
+weapon_bob = null
+bob_amplitude = null
+bob_max_speed = null
+bob_stiffness = null
+bob_damping = null
+recoil = null
+recoil_model_stiffness = null
+recoil_model_damping = null
+recoil_model_max = null
+recoil_pitch_max = null
 
 [node name="StateChart" type="Node" parent="." unique_id=80597793]
 script = ExtResource("4_rkuj1")
@@ -238,6 +254,11 @@ script = ExtResource("24_2xfig")
 [node name="HealthComponent" type="Node" parent="." unique_id=1858165333]
 script = ExtResource("26_ii78e")
 metadata/_custom_type_script = "uid://q6taxeoleoa7"
+
+[node name="HUD" parent="." unique_id=1945215661 node_paths=PackedStringArray("health_component", "weapon_controller") instance=ExtResource("27_rue81")]
+mouse_filter = 2
+health_component = NodePath("../HealthComponent")
+weapon_controller = NodePath("../Components/WeaponController")
 
 [connection signal="state_physics_processing" from="StateChart/Root/Movement/Grounded" to="StateMachine/MovementState/GroundedState" method="_on_grounded_state_physics_processing"]
 [connection signal="state_processing" from="StateChart/Root/Movement/Grounded/Idle" to="StateMachine/MovementState/GroundedState/IdleState" method="_on_idle_state_processing"]
