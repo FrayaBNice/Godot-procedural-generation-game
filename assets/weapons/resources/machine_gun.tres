@@ -14,4 +14,5 @@ accuracy = 80
 projectile_speed = 0.0
 weapon_model = ExtResource("2_odw0a")
 weapon_position = Vector3(0, -0.2, -0.2)
+recoil_model_rise = 2.5
 metadata/_custom_type_script = "uid://bfd38rkhtai68"

@@ -18,3 +18,6 @@ func _load_new_floor() -> void:
 	
 	dungeon_generation.generate()
 	#dungeon_generation.visualize_elevators()
+
+func _teleport_to_entrance() -> void:
+	pass

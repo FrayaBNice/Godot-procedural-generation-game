@@ -38,6 +38,10 @@ var room_positions : PackedVector3Array = []
 var room_rectangle : Array[Rect2i] = []
 
 
+func _ready() -> void:
+	generate()
+
+
 func visualize_border():
 	if grid_map_dungeon or grid_map_entities:
 		grid_map_dungeon.clear()
@@ -233,7 +237,8 @@ func visualize_elevator_entrance():
 	pos.x = randi_range(room_rectangle[0].position.x + 1, room_rectangle[0].position.x + room_rectangle[0].size.x - 2)
 	pos.z = randi_range(room_rectangle[0].position.y + 1, room_rectangle[0].position.y + room_rectangle[0].size.y - 2)
 	grid_map_entities.set_cell_item(pos, 8)
-
+	
+	
 func visualize_elevator_exit():
 	var pos : Vector3i
 	pos.x = randi_range(room_rectangle[-1].position.x + 1, room_rectangle[-1].position.x + room_rectangle[-1].size.x - 2)
